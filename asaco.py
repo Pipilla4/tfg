@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 beta = 1
-steps = 1000
+steps = 100
 
 # S
 w_S=1

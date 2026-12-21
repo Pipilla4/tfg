@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 beta = 1
-steps = 5000
+steps = 100
 
 # S
 w_S=1
@@ -47,8 +47,8 @@ for n in range(steps+1):
     SMstate = SMAstate.ptrace([0,1])
 
     # enforce Hermiticity and renormalize to avoid numerical drift
-    SMstate = (SMstate + SMstate.dag())/2
-    SMstate = SMstate / SMstate.tr()
+    #SMstate = (SMstate + SMstate.dag())/2
+    #SMstate = SMstate / SMstate.tr()
 
     # compute energy difference
     energy1 = qt.expect(qt.tensor(H_S, qt.qeye(2)), SMstate).real
