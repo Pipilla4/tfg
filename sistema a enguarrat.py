@@ -4,24 +4,27 @@ import numpy as np
 
 beta = 1
 
-w_S=1
-H_S = w_S*qt.sigmaz()/2
-w_A=1
-H_A = w_A*qt.sigmaz()/2
 
 Work1 = []
+Work2 = []
+W0 = -1/2 + np.log(2*np.cosh(beta/2))/beta
 
 Bs = np.linspace(0.01, 1, 50)
 
 for B in Bs:
     # S
+    w_S=1
+    H_S = w_S*qt.sigmaz()/2
     state_S =  (-beta * H_S).expm()
     state_S = state_S / state_S.tr()
 
     # A
+    w_A=1
+    H_A = w_A*qt.sigmaz()/2
     state_A =  (-beta * H_A).expm()
     state_A = state_A / state_A.tr()
 
+    
     H_B = B * qt.sigmax()/2
     #interaction
     g = B
@@ -41,9 +44,15 @@ for B in Bs:
 
 for B in Bs:
     # S
+    w_S=1
+    H_S = w_S*qt.sigmaz()/2
+    #state_S =  (-beta * H_S).expm()
+    #state_S = state_S / state_S.tr()
     state_S = qt.Qobj([[0, 0], [0, 1]])
 
     # A
+    w_A=1
+    H_A = w_A*qt.sigmaz()/2
     state_A =  (-beta * H_A).expm()
     state_A = state_A / state_A.tr()
 
