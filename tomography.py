@@ -102,18 +102,42 @@ jump_matrices = np.array([
 ])
 
 
+#methods 2
 state = qt.qeye(2)/2
+
 E = [qt.expect(H_S, evolution(state)[n]).real for n in range(steps+1)]
 DifE = [E[n+1]-E[n] for n in range(steps)]
 
+Nq = [-1+qt.expect(qt.basis(2,0).proj(), evolution(state)[n]).real*(np.abs(jump_matrices[n,0,0])+np.abs(jump_matrices[n,3,0]))+
+      qt.expect(qt.basis(2,1).proj(), evolution(state)[n]).real*(np.abs(jump_matrices[n,0,3])+np.abs(jump_matrices[n,3,3]))
+       for n in range(steps)]
+
+maxentangledket = (qt.tensor(qt.basis(2,0), qt.basis(2,0)) + qt.tensor(qt.basis(2,1), qt.basis(2,1))).unit()
+maxentangledstate = qt.ket2dm(maxentangledket)
+maxentangledvec = maxentangledstate.full().flatten()
+
+gs = []
+for n in range(steps):
+    choi_terms = []
+    for i in range(2):
+        for j in range(2):
+            prod = np.asarray(jump_matrices[n] @ qt.basis(4, 2 * i + j).full()).reshape((2, 2))
+            op_ij = qt.basis(2, i) * qt.basis(2, j).dag()  # |i><j| (no el bra-ket invertit)
+            choi_terms.append(qt.tensor(qt.Qobj(prod, dims=[[2], [2]]), op_ij))
+    choi_state = sum(choi_terms) / 2
+    gn = choi_state.norm("tr") - 1
+    gs.append(gn)
+
+
 xax =list(range(1,steps+1))
-print(xax)
-plt.plot(xax,DifE,label=r'$\langle E_S\rangle/\omega_S$')
-plt.plot(xax,jump_matrices[:,0,3].real,label='b')
-plt.plot(xax,-jump_matrices[:,3,0].real,label='a-1')
+plt.plot(xax,DifE,marker='v',color="#29BEB7",linestyle='dashed',label=r'$\langle E_S\rangle/\omega_S$',alpha=0.6)
+plt.plot(xax,jump_matrices[:,0,3].real,marker='s',color="#36A344",linestyle='dashed',label='b',alpha=0.6)
+plt.plot(xax,-jump_matrices[:,3,0].real,marker='.',color="#C24656",linestyle='dashed',label='a-1',alpha=0.6)
 #plt.plot(jump_matrices[:,0,1].real,label='0')
 bicho = [np.abs(jump_matrices[n,1,1])**2-jump_matrices[n,0,0]*jump_matrices[n,3,3] for n in range(steps)]
-plt.plot(xax,bicho,label=r'$|c|^2-a(1-b)$')
+plt.plot(xax,bicho,marker='d',color="#3936CC",linestyle='dashed',label=r'$|c|^2-a(1-b)$',alpha=0.6)
+plt.plot(xax,Nq,marker='^',color="#7A5620",linestyle='dotted',label=r'$N_q$',alpha=0.6)
+plt.plot(xax,gs,marker='.',color="#000000",linestyle='dashed',label=r'$g_n$',alpha=0.6)
 
 
 plt.xlim(1, steps)
