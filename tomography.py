@@ -130,18 +130,21 @@ for n in range(steps):
 
 
 xax =list(range(1,steps+1))
-plt.plot(xax,DifE,marker='v',color="#29BEB7",linestyle='dashed',label=r'$\langle E_S\rangle/\omega_S$',alpha=0.6)
-plt.plot(xax,jump_matrices[:,0,3].real,marker='s',color="#36A344",linestyle='dashed',label='b',alpha=0.6)
-plt.plot(xax,-jump_matrices[:,3,0].real,marker='.',color="#C24656",linestyle='dashed',label='a-1',alpha=0.6)
+
+plt.plot(xax,jump_matrices[:,0,3].real,marker='s',color="#36A344",linestyle='dashed',label=r'$b$',alpha=0.6)
+plt.plot(xax,-jump_matrices[:,3,0].real,marker='.',color="#C24656",linestyle='dashed',label=r'$a-1$',alpha=0.6)
 #plt.plot(jump_matrices[:,0,1].real,label='0')
 bicho = [np.abs(jump_matrices[n,1,1])**2-jump_matrices[n,0,0]*jump_matrices[n,3,3] for n in range(steps)]
 plt.plot(xax,bicho,marker='d',color="#3936CC",linestyle='dashed',label=r'$|c|^2-a(1-b)$',alpha=0.6)
+
+plt.plot(xax,gs,marker='.',color="#000000",linestyle='dotted',label=r'$g_n$',alpha=0.6)
 plt.plot(xax,Nq,marker='^',color="#7A5620",linestyle='dotted',label=r'$N_q$',alpha=0.6)
-plt.plot(xax,gs,marker='.',color="#000000",linestyle='dashed',label=r'$g_n$',alpha=0.6)
+plt.plot(xax,DifE,marker='v',color="#29BEB7",linestyle='dashed',label=r'$\langle E_S\rangle/\omega_S$',alpha=0.6)
 
 
 plt.xlim(1, steps)
-plt.xlabel('Steps')
+plt.xlabel('Steps',fontsize=12)
 plt.grid(alpha=0.5)
-plt.legend()
+plt.tick_params(axis="both", labelsize=14)
+plt.legend(fontsize=12)
 plt.show()
